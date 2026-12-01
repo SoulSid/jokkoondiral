@@ -90,7 +90,7 @@ test('configuration : combinaisons refusées avec un message clair', async () =>
 test('migrations : base vide créée par les scripts du dépôt, une seule fois', async () => {
   const db = new PGlite();
   const premieres = await migrer(db as never);
-  assert.deepEqual(premieres, ['01-init.sql', '02-collecte.sql', '03-observateurs.sql', '04-preuves.sql']);
+  assert.deepEqual(premieres, ['01-init.sql', '02-collecte.sql', '03-observateurs.sql', '04-preuves.sql', '05-preuves-manquantes.sql']);
   assert.deepEqual(await migrer(db as never), [], 'déjà appliquées');
   const { rows } = await db.query<{ n: number }>("SELECT count(*)::int AS n FROM information_schema.tables WHERE table_name IN ('base_reports','observateurs','appareils','activations','evidences')");
   assert.equal(rows[0].n, 5);

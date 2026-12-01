@@ -55,7 +55,7 @@ Routes complémentaires : `POST /api/collect/activation` (jeton du lien → clé
 
 Schéma PostgreSQL d'une base gérée : `MIGRER_AU_DEMARRAGE=1` (au démarrage) ou `pnpm --filter webhooks migrer` ; scripts lus dans `MIGRATIONS_DIR` (défaut : `infra/postgres`), chacun appliqué une seule fois (table `migrations_appliquees`). Les envois portent `Authorization: Appareil <id>.<secret>`.
 
-Code : `src/stockage/` (adaptateurs NocoDB, PostgreSQL, Kobo ; contrôle HTTPS/TLS ; secrets `*_FILE` ; file de reprise), `src/identite/` (enrôlement, activation, révocation, chiffrement). Gestion en ligne de commande : `pnpm observateurs ajouter|lien|desactiver|importer`. Guides : [nocodb-registre.md](../../docs/nocodb-registre.md), [DEPLOYMENT.md](../../docs/DEPLOYMENT.md), [ADR-0011](../../docs/decisions/0011-acces-aux-donnees-et-identite.md).
+Code : `src/stockage/` (adaptateurs NocoDB, PostgreSQL, Kobo ; contrôle HTTPS/TLS ; secrets `*_FILE` ; file de reprise), `src/identite/` (enrôlement, activation, révocation, chiffrement). Gestion en ligne de commande : `pnpm observateurs ajouter|lien|desactiver|importer`. Coffre des preuves (M2, `src/preuves/`) : `pnpm --filter webhooks preuves reprendre` (importe les pièces reçues avant le coffre, avec contrôle d'empreinte) et `preuves manquantes` (signalements dont des pièces annoncées manquent, vue `preuves_manquantes`). Guides : [nocodb-registre.md](../../docs/nocodb-registre.md), [DEPLOYMENT.md](../../docs/DEPLOYMENT.md), [ADR-0011](../../docs/decisions/0011-acces-aux-donnees-et-identite.md).
 
 ## 🚀 Démarrage rapide
 

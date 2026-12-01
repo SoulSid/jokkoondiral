@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
     "observateurs": "tsx scripts/observateurs.ts",
-    "migrer": "tsx scripts/migrer.ts"
+    "migrer": "tsx scripts/migrer.ts",
+    "preuves": "tsx scripts/preuves.ts"
   },
   "dependencies": {
     "@jokkoondiral/protocole": "workspace:*",

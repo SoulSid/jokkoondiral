@@ -41,7 +41,7 @@ Suivi : [issues `[M1]`](https://github.com/AfricTivistes/jokkoondiral/issues?q=i
 - **Données :** preuves multimédia notées 4,02 / 5 (1re) ; photo 41, texte 36, vidéo 33, audio 27, document scanné 24 ; horodatage obligatoire et non modifiable pour 25.
 - **Briques open source :** stockage disque du VPS (ou MinIO si volume) ; sharp / ffmpeg pour compresser ; SHA-256 natif de Node.
 - **Où :** module partagé appelé par `apps/webhooks` ; table `evidences` dans `infra/postgres`.
-- **État :** coffre en place dans `apps/webhooks/src/preuves/` (`deposer()`), utilisé par la collecte C1 : empreinte SHA-256 et heure serveur à la réception, écriture exclusive (jamais d'écrasement), fiches dans la table `evidences` scellée par déclencheur, via NocoDB (défaut) ou PostgreSQL, ou sur disque quand le principal est Kobo (`STOCKAGE_PREUVES`), droits minimaux de `jk_collecte`. Restent : vocaux, quotas, purge et lecture protégée.
+- **État :** coffre en place dans `apps/webhooks/src/preuves/` (`deposer()`), utilisé par la collecte C1 : empreinte SHA-256 et heure serveur à la réception, écriture exclusive (jamais d'écrasement), fiches dans la table `evidences` scellée par déclencheur, via NocoDB (défaut) ou PostgreSQL, ou sur disque quand le principal est Kobo (`STOCKAGE_PREUVES`), droits minimaux de `jk_collecte`. Reprise des pièces reçues avant le coffre (`pnpm --filter webhooks preuves reprendre`, empreinte recontrôlée) ; preuves manquantes par signalement (vue `preuves_manquantes`, à afficher dans M1). Restent : vocaux, quotas, purge et lecture protégée.
 
 **Premières tâches**
 

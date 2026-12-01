@@ -9,7 +9,7 @@ type Ligne = Record<string, unknown>;
 
 /** Faux serveur NocoDB : GET ?where=(col,eq,val)~and(...), POST, PATCH /table/:Id. Kobo : statut configurable. */
 export function fauxServeurs(options: { koboStatut?: number; nocodbStatut?: number } = {}) {
-  const tables: Record<string, Ligne[]> = { base_reports: [], observateurs: [], appareils: [], activations: [], evidences: [] };
+  const tables: Record<string, Ligne[]> = { base_reports: [], observateurs: [], appareils: [], activations: [], evidences: [], preuves_manquantes: [] };
   const appels: string[] = [];
   let suivant = 1;
   const f = (async (url: string | URL, init?: RequestInit) => {

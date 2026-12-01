@@ -15,7 +15,7 @@ import { randomUUID } from 'node:crypto';
 import { link, mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, normalize, sep } from 'node:path';
 import type { EtatDepot } from '../stockage/types';
-import type { Canal, DepotPreuves, Preuve, PreuveConnue, ResultatEnregistrement } from './types';
+import type { Canal, DepotPreuves, Preuve, PreuveConnue, PreuvesManquantes, ResultatEnregistrement } from './types';
 
 /** Identifiant de pièce utilisable comme nom de fichier : jamais de « / », « \ » ni de « .. ». */
 const ID_SUR = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
@@ -75,6 +75,11 @@ export class DepotPreuvesDisque implements DepotPreuves {
       if (e.code !== 'EEXIST') throw e;
     });
     return 'ajoutee';
+  }
+
+  /** Le dépôt disque ne connaît pas les signalements (principal Kobo) : comparaison impossible ici. */
+  async manquantes(): Promise<PreuvesManquantes[] | null> {
+    return null;
   }
 
   async verifier(): Promise<EtatDepot> {

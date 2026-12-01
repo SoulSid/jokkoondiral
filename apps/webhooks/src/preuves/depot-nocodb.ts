@@ -10,7 +10,8 @@
 
 import type { ClientNocoDB } from '../stockage/nocodb';
 import type { EtatDepot } from '../stockage/types';
-import type { Canal, DepotPreuves, Preuve, PreuveConnue, ResultatEnregistrement } from './types';
+import { versManquante } from './depot-postgres';
+import type { Canal, DepotPreuves, Preuve, PreuveConnue, PreuvesManquantes, ResultatEnregistrement } from './types';
 
 const TABLE = 'evidences';
 
@@ -33,6 +34,11 @@ export class DepotPreuvesNocoDB implements DepotPreuves {
       if (await this.trouver(p.canal, p.piece_id)) return 'deja_presente';
       throw e;
     }
+  }
+
+  /** Vue preuves_manquantes (infra/postgres/05-preuves-manquantes.sql), lue comme une table par NocoDB. */
+  async manquantes(limite = 500): Promise<PreuvesManquantes[]> {
+    return (await this.client.lister('preuves_manquantes', {}, limite)).map(versManquante);
   }
 
   async verifier(): Promise<EtatDepot> {

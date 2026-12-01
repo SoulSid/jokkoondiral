@@ -6,7 +6,7 @@
 
 import type { Requeteur } from '../stockage/postgres';
 import type { EtatDepot } from '../stockage/types';
-import type { Canal, DepotPreuves, Preuve, PreuveConnue, ResultatEnregistrement } from './types';
+import type { Canal, DepotPreuves, Preuve, PreuveConnue, PreuvesManquantes, ResultatEnregistrement } from './types';
 
 export class DepotPreuvesPostgres implements DepotPreuves {
   readonly nom = 'postgres' as const;
@@ -33,6 +33,14 @@ export class DepotPreuvesPostgres implements DepotPreuves {
     return rows.length ? 'ajoutee' : 'deja_presente';
   }
 
+  async manquantes(limite = 500): Promise<PreuvesManquantes[]> {
+    const { rows } = await this.db.query<Record<string, unknown>>(
+      'SELECT instance_id, numero_suivi, pieces_attendues, pieces_recues, pieces_manquantes FROM preuves_manquantes ORDER BY instance_id LIMIT $1',
+      [limite],
+    );
+    return rows.map(versManquante);
+  }
+
   async verifier(): Promise<EtatDepot> {
     try {
       await this.db.query('SELECT id FROM evidences LIMIT 1');
@@ -42,3 +50,12 @@ export class DepotPreuvesPostgres implements DepotPreuves {
     }
   }
 }
+
+/** Normalise une ligne de la vue preuves_manquantes (nombres renvoyés en texte par certains pilotes). */
+export const versManquante = (l: Record<string, unknown>): PreuvesManquantes => ({
+  instance_id: String(l.instance_id),
+  numero_suivi: (l.numero_suivi as string) ?? null,
+  pieces_attendues: Number(l.pieces_attendues),
+  pieces_recues: Number(l.pieces_recues),
+  pieces_manquantes: Number(l.pieces_manquantes),
+});

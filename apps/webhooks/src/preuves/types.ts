@@ -43,6 +43,15 @@ export interface Preuve {
 /** Ce qu'il faut pour reconnaître une pièce déjà reçue (renvoi après coupure du réseau). */
 export type PreuveConnue = Pick<Preuve, 'id' | 'instance_id' | 'sha256'>;
 
+/** Signalement auquel il manque des pièces (vue SQL preuves_manquantes). */
+export interface PreuvesManquantes {
+  instance_id: string;
+  numero_suivi: string | null;
+  pieces_attendues: number;
+  pieces_recues: number;
+  pieces_manquantes: number;
+}
+
 /** Résultat d'un enregistrement : nouvelle fiche, ou pièce déjà présente (aucune écriture). */
 export type ResultatEnregistrement = 'ajoutee' | 'deja_presente';
 
@@ -52,5 +61,10 @@ export interface DepotPreuves {
   trouver(canal: Canal, piece_id: string): Promise<PreuveConnue | null>;
   /** Enregistre la fiche. Ne remplace jamais une fiche existante. Lève une erreur si le dépôt est injoignable. */
   enregistrer(preuve: Preuve): Promise<ResultatEnregistrement>;
+  /**
+   * Signalements dont les pièces reçues sont moins nombreuses que pieces_attendues.
+   * null si le dépôt ne connaît pas les signalements (dépôt disque, principal Kobo).
+   */
+  manquantes(limite?: number): Promise<PreuvesManquantes[] | null>;
   verifier(): Promise<EtatDepot>;
 }
